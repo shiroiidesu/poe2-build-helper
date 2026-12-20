@@ -1,0 +1,7 @@
+{
+  "identifier": "scraper",
+  "description": "A rejtett Mobalytics letöltő ablak csak az eredményt küldheti vissza",
+  "windows": ["scraper-*"],
+  "remote": { "urls": ["https://mobalytics.gg/*"] },
+  "permissions": ["allow-scrape-result"]
+}

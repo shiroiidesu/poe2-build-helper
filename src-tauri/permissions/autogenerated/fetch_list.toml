@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-fetch-list"
+description = "Enables the fetch_list command without any pre-configured scope."
+commands.allow = ["fetch_list"]
+
+[[permission]]
+identifier = "deny-fetch-list"
+description = "Denies the fetch_list command without any pre-configured scope."
+commands.deny = ["fetch_list"]

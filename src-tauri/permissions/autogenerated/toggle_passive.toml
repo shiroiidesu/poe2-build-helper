@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-toggle-passive"
+description = "Enables the toggle_passive command without any pre-configured scope."
+commands.allow = ["toggle_passive"]
+
+[[permission]]
+identifier = "deny-toggle-passive"
+description = "Denies the toggle_passive command without any pre-configured scope."
+commands.deny = ["toggle_passive"]

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-set-gems"
+description = "Enables the set_gems command without any pre-configured scope."
+commands.allow = ["set_gems"]
+
+[[permission]]
+identifier = "deny-set-gems"
+description = "Denies the set_gems command without any pre-configured scope."
+commands.deny = ["set_gems"]

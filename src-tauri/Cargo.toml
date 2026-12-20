@@ -1,0 +1,27 @@
+[package]
+name = "poe2-build-helper"
+version = "0.4.0"
+description = "PoE2 Build Helper – in-game overlay Mobalytics buildekhez"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "custom-protocol"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-updater = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"
+arboard = "3"
+tokio = { version = "1", features = ["sync", "time"] }
+windows-sys = { version = "0.59", features = ["Win32_System_DataExchange"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

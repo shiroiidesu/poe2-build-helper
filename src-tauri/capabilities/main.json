@@ -1,0 +1,14 @@
+{
+  "identifier": "main",
+  "description": "A saját ablakok (buildkezelő + overlay)",
+  "windows": ["main", "overlay"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-start-dragging",
+    "allow-get-state", "allow-import-build", "allow-fetch-list", "allow-delete-build",
+    "allow-set-active", "allow-set-variant", "allow-toggle-passive", "allow-set-gems", "allow-mark-passive",
+    "allow-reset-progress", "allow-evaluate-text", "allow-open-build-page", "allow-hide-overlay",
+    "allow-show-manager", "allow-save-settings", "allow-win-action",
+    "allow-check-update", "allow-install-update", "allow-app-version"
+  ]
+}

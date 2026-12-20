@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-evaluate-text"
+description = "Enables the evaluate_text command without any pre-configured scope."
+commands.allow = ["evaluate_text"]
+
+[[permission]]
+identifier = "deny-evaluate-text"
+description = "Denies the evaluate_text command without any pre-configured scope."
+commands.deny = ["evaluate_text"]

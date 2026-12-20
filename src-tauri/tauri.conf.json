@@ -1,0 +1,59 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "PoE2 Build Helper",
+  "version": "0.4.0",
+  "identifier": "hu.poe2.buildhelper",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self' ipc: http://ipc.localhost; img-src 'self' https://cdn.mobalytics.gg data:; style-src 'self' 'unsafe-inline'; script-src 'self'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "publisher": "PoE2 Build Helper",
+    "shortDescription": "PoE2 Build Helper",
+    "longDescription": "In-game overlay Path of Exile 2-höz Mobalytics buildek alapján",
+    "copyright": "",
+    "category": "Utility",
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "Hungarian",
+          "English"
+        ],
+        "displayLanguageSelector": false,
+        "installerIcon": "icons/icon.ico",
+        "startMenuFolder": "PoE2 Build Helper"
+      }
+    },
+    "createUpdaterArtifacts": true
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEUwMkY5MjEwQ0VCMkFGNjgKUldSb3I3TE9FSkl2NEVnNXA1UFNyL3g2eGdvQkdLa25sOEZuanlOelhEZmdwejBiZDZUcGhwN3kK",
+      "endpoints": [
+        "https://github.com/shiroiidesu/poe2-build-helper/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

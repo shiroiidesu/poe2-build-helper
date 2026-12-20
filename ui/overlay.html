@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<title>PoE2 Build Helper – Overlay</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+<div id="panel">
+  <header data-tauri-drag-region>
+    <span id="hicon" class="ico s40 round ph" data-tauri-drag-region></span>
+    <div class="htext" data-tauri-drag-region>
+      <div id="bname" class="display" data-tauri-drag-region>PoE2 Build Helper</div>
+      <div id="bsub" data-tauri-drag-region>Nincs aktív build</div>
+    </div>
+    <button class="icon-btn" id="settings" title="Buildkezelő"></button>
+    <button class="icon-btn" id="close" title="Elrejtés"></button>
+  </header>
+
+  <div id="variant">
+    <button class="icon-btn" id="vprev" title="Előző variáns"></button>
+    <div class="vmid"><span id="vname">—</span><span id="vcount" class="muted"></span></div>
+    <button class="icon-btn" id="vnext" title="Következő variáns"></button>
+  </div>
+
+  <nav id="tabs">
+    <button data-tab="guide"><i data-i="route"></i>Útiterv</button>
+    <button data-tab="passives"><i data-i="passive"></i>Passzív</button>
+    <button data-tab="gems"><i data-i="gem"></i>Gemek</button>
+    <button data-tab="gear"><i data-i="gear"></i>Felszerelés</button>
+    <button data-tab="item"><i data-i="item"></i>Item</button>
+  </nav>
+
+  <main>
+    <section id="tab-guide"></section>
+    <section id="tab-passives"></section>
+    <section id="tab-gems"></section>
+    <section id="tab-gear"></section>
+    <section id="tab-item"></section>
+  </main>
+
+  <footer id="keys"></footer>
+</div>
+<script src="common.js"></script>
+<script src="overlay.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<title>PoE2 Build Helper</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="titlebar" data-tauri-drag-region>
+  <img src="icon.png" alt="" class="logo" data-tauri-drag-region>
+  <span class="display apptitle" data-tauri-drag-region>PoE2 Build Helper</span>
+  <span class="flex" data-tauri-drag-region></span>
+  <button class="wbtn" data-win="minimize" title="Kis méret"></button>
+  <button class="wbtn" data-win="maximize" title="Teljes méret"></button>
+  <button class="wbtn close" data-win="close" title="Bezárás (a tálcán fut tovább)"></button>
+</div>
+
+<div id="shell">
+  <aside>
+    <nav>
+      <button data-page="builds" class="on"><i data-i="library"></i><span>Buildjeim</span><em id="nbuilds"></em></button>
+      <button data-page="browse"><i data-i="search"></i><span>Böngészés</span></button>
+      <button data-page="test"><i data-i="flask"></i><span>Item teszt</span></button>
+      <button data-page="settings"><i data-i="settings"></i><span>Beállítások</span></button>
+      <button data-page="update"><i data-i="download"></i><span>Frissítés</span><em id="updbadge" class="newb" hidden>ÚJ</em></button>
+    </nav>
+    <div class="spacer"></div>
+    <div id="activecard"></div>
+  </aside>
+
+  <main>
+    <!-- Buildjeim -->
+    <section id="page-builds" class="on">
+      <div class="phead">
+        <div><h1 class="display">Buildjeim</h1><p>A mentett buildek offline is elérhetők – játék közben nincs letöltés.</p></div>
+      </div>
+      <div class="importbar">
+        <span class="lead"><i data-i="link"></i></span>
+        <input id="url" placeholder="Illeszd be a Mobalytics build linkjét – pl. https://mobalytics.gg/poe-2/builds/…" spellcheck="false">
+        <button class="btn primary" id="import">Importálás</button>
+      </div>
+      <div id="grid" class="grid"></div>
+    </section>
+
+    <!-- Böngészés -->
+    <section id="page-browse">
+      <div class="phead">
+        <div><h1 class="display">Böngészés</h1><p>Friss buildek a Mobalyticsről, kasztonként szűrhetők.</p></div>
+        <button class="btn" id="reload"><i data-i="refresh"></i>Frissítés</button>
+      </div>
+      <div class="searchbar"><i data-i="search"></i><input id="filter" placeholder="Keresés név alapján (pl. stormweaver, leveling, minion)" spellcheck="false"></div>
+      <div id="classchips" class="chips-row"></div>
+      <div id="lstatus" class="lstatus"></div>
+      <div id="remote" class="rlist"></div>
+    </section>
+
+    <!-- Item teszt -->
+    <section id="page-test">
+      <div class="phead">
+        <div><h1 class="display">Item teszt</h1><p>Játékban <kbd>Ctrl</kbd>+<kbd>C</kbd> egy itemen – vagy illeszd be ide a szövegét. Az aktív buildhez mérjük.</p></div>
+      </div>
+      <div class="testgrid">
+        <div class="card">
+          <textarea id="itemtext" spellcheck="false" placeholder="Item Class: Helmets&#10;Rarity: Rare&#10;Grim Visage&#10;Face Mask&#10;--------&#10;…"></textarea>
+          <div class="row"><button class="btn primary" id="evalbtn">Értékelés</button><button class="btn ghost" id="sample">Minta item</button></div>
+        </div>
+        <div class="card" id="evalout"></div>
+      </div>
+    </section>
+
+    <!-- Beállítások -->
+    <section id="page-settings">
+      <div class="phead"><div><h1 class="display">Beállítások</h1><p>Kattints egy gyorsbillentyűre, majd nyomd le az új kombinációt.</p></div></div>
+      <div class="setgrid">
+        <div class="card">
+          <h3>Gyorsbillentyűk</h3>
+          <div id="hotkeys"></div>
+        </div>
+        <div class="card">
+          <h3>Overlay</h3>
+          <label class="opt"><div><b>Item értékelés Ctrl+C-re</b><span>Másoláskor az overlay azonnal mutatja, jó-e az item.</span></div><input type="checkbox" id="itemcheck" class="switch"></label>
+          <label class="opt"><div><b>Item popup időtartam</b><span>Ennyi másodperc után visszaáll (0 = marad).</span></div><input type="number" id="popupsecs" min="0" max="60" class="num"></label>
+          <label class="opt"><div><b>Átlátszatlanság</b><span id="opval"></span></div><input type="range" id="opacity" min="0.5" max="1" step="0.01"></label>
+          <div class="tip"><i data-i="keyboard"></i><span>A játékot <b>Windowed Fullscreen</b> (ablakos teljes képernyő) módban futtasd, különben az overlay nem látszik a játék fölött.</span></div>
+        </div>
+      </div>
+      <div class="savebar"><button class="btn primary" id="save">Mentés</button><span id="savemsg" class="muted"></span></div>
+    </section>
+    <!-- Frissítés -->
+    <section id="page-update">
+      <div class="phead"><div><h1 class="display">Frissítés</h1><p>Új verzió keresése a GitHubon, letöltés és telepítés egy kattintással.</p></div></div>
+      <div class="upgrid">
+        <div class="card upcard">
+          <div class="uprow">
+            <div><span class="eyebrow">Telepített verzió</span><div class="ver" id="curver">–</div></div>
+            <div><span class="eyebrow">Legújabb verzió</span><div class="ver" id="newver">–</div></div>
+          </div>
+          <div id="upstatus" class="upstatus muted">Még nem kerestél frissítést.</div>
+          <div class="upbar" id="upbar" hidden><i id="upfill"></i></div>
+          <div class="row">
+            <button class="btn" id="upcheck"><i data-i="refresh"></i>Frissítés keresése</button>
+            <button class="btn primary" id="upinstall" hidden><i data-i="download"></i>Letöltés és telepítés</button>
+          </div>
+          <div id="upnotes"></div>
+        </div>
+        <div class="card">
+          <h3>Mi történik frissítéskor?</h3>
+          <ul class="uplist">
+            <li>Az app letölti az új telepítőt a GitHubról, és ellenőrzi a digitális aláírását.</li>
+            <li>Bezárja magát, lecseréli a régi verziót az újra ugyanabban a mappában, majd újraindul.</li>
+            <li><b>A buildjeid és a haladásod megmaradnak:</b> ezek a <code>%USERPROFILE%\.poe2-build-helper</code> mappában vannak, a telepítő ehhez nem nyúl.</li>
+            <li>Induláskor az app magától is megnézi, van-e új verzió, és itt jelzi.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toasts"></div>
+<script src="common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
